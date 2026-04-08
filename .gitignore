@@ -1,0 +1,45 @@
+# Eval/test artifacts (generated during development)
+eval-viewer-*.html
+trigger-eval-review.html
+description-optimization-report.html
+*.log
+
+# Packaged skill files (users should build from source)
+*.skill
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Secrets / env
+.env
+.env.*
+
+# IDE / Editor
+.idea/
+.vscode/
+.cursor/
+*.swp
+*~
+
+# Node
+node_modules/
+
+# OMC plugin state
+.omc/
+
+# GitHub Actions / CI (development tooling, not part of the skill)
+.github/
