@@ -40,3 +40,6 @@ node_modules/
 
 # OMC plugin state
 .omc/
+
+# Claude
+.claude/
