@@ -1,5 +1,7 @@
 # Context Engineering Guide
 
+> **Note**: This example is a **hand-curated reference** of what the pipeline should produce for this input. Your own run of `/to-skill` may differ in wording and emphasis. Use this as a quality benchmark, not as a verbatim output guarantee.
+
 **Input type**: Twitter/X URL
 **Skill type**: Knowledge
 **Source**: [Andrej Karpathy's viral tweet on context engineering](https://x.com/karpathy/status/1937902205765607626) (June 2025)

@@ -40,6 +40,3 @@ node_modules/
 
 # OMC plugin state
 .omc/
-
-# GitHub Actions / CI (development tooling, not part of the skill)
-.github/

@@ -24,9 +24,8 @@
 ## 30 秒上手
 
 ```bash
-# 1. 安装（任选其一）
-npx skills add skillforgeai-dev/content-to-skill          # Skills CLI
-claude install-skill https://github.com/skillforgeai-dev/content-to-skill  # Claude 原生
+# 1. 通过 Skills CLI 安装（支持 Claude Code、Cursor、Codex 等 40+ 代理）
+npx skills add skillforgeai-dev/content-to-skill
 
 # 2. 使用 — 直接跟 Claude 说
 "把这个 PDF 转成 skill"              # 附上任何文件
@@ -34,6 +33,8 @@ claude install-skill https://github.com/skillforgeai-dev/content-to-skill  # Cla
 ```
 
 搞定。不需要 API key，不需要配置，不需要安装依赖。直接在 Claude 里运行。
+
+> 想手动安装？见下方 [安装](#安装) 小节的 `git clone` 方式。
 
 ---
 
@@ -237,19 +238,15 @@ quarterly-budget-planning/
 
 ---
 
-## 与其他工具对比
+## 差异化优势
 
-| 特性 | content-to-skill | Skill Seekers (12k stars) | repo2skill |
-|---|---|---|---|
-| **运行方式** | 原生在 Claude 内运行，零配置 | 独立 Python CLI（`pip install`） | 在 Claude/OpenCode 内运行 |
-| **知识/动作分类** | 自动检测 + 手动覆盖 | 无 | 无 |
-| **输入格式** | 10+（PDF、音频、视频、XLSX...） | 17 种来源 | 仅 GitHub/GitLab/Gitee 仓库 |
-| **输出结构** | SKILL.md + commands/ scripts/ references/ | ZIP 包含 references/ | 单个 SKILL.md |
-| **语言感知** | 双语自动检测（中/英） | 11 种 UI 语言，输出以英语为主 | 中文 + 英语 |
-| **斜杠命令** | 8 个模块化命令 | 30 个 CLI 命令 | 仅自然语言 |
-| **MCP / 插件** | 暂未支持 | 支持（40 个 MCP 工具 + 插件） | 不支持 |
-| **目标用户** | Claude 用户（非开发者 + 高级用户） | 开发者、CI/CD 管线 | 开发者 |
-| **需要 API Key** | 不需要 | 需要（增强/上传功能） | 不需要 |
+同类工具大致分两类：**独立 CLI（擅长批量抓取文档/仓库，但要离开对话）** 和 **repo-to-skill 转换器（擅长代码仓库，但只能处理代码）**。content-to-skill 定位在第三条路：
+
+- **原生在 Claude 内运行** — 不用 `pip install`、不用 API key、不用切 CLI。把文件拖到对话里直接问就行
+- **知识/动作自动分类** — 同类工具里唯一会根据内容挑模板结构的，而不是把所有东西塞进同一个模板
+- **输入格式最广** — PDF、DOCX、PPTX、XLSX、音频、视频、URL、图片、社交媒体帖子和混合批量，不只是代码仓库
+- **多文件输出** — 内容需要时会生成 `commands/`、`scripts/`、`references/`、`hooks/`、`agents/`，而不是只产出一个孤零零的 `SKILL.md`
+- **默认双语** — 检测输入语言，正文用同一种语言写，非英语技能自动补齐双语 frontmatter 描述
 
 **我们的定位**：你已经在用 Claude，想把**任何内容** — 不只是代码仓库 — 转成技能，**不离开对话**。
 
@@ -257,25 +254,21 @@ quarterly-budget-planning/
 
 ## 安装
 
-### 方式 1：Skills CLI（支持 Claude Code、Cursor、Codex 等 40+ 代理）
+### 方式 1：Skills CLI（推荐 — 支持 Claude Code、Cursor、Codex 等 40+ 代理）
 
 ```bash
 npx skills add skillforgeai-dev/content-to-skill
 ```
 
-### 方式 2：Claude install-skill
+`skills` CLI（[vercel-labs/skills](https://github.com/vercel-labs/skills)）会把技能以符号链接的方式注入到你正在使用的 Claude 兼容工具的 agent 目录。
 
-```bash
-claude install-skill https://github.com/skillforgeai-dev/content-to-skill
-```
-
-### 方式 3：手动克隆
+### 方式 2：手动克隆 — 全局（所有项目）
 
 ```bash
 git clone https://github.com/skillforgeai-dev/content-to-skill.git ~/.claude/skills/content-to-skill
 ```
 
-### 方式 4：项目级别
+### 方式 3：手动克隆 — 项目级别
 
 ```bash
 git clone https://github.com/skillforgeai-dev/content-to-skill.git .claude/skills/content-to-skill

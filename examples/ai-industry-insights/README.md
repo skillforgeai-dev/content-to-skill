@@ -1,5 +1,7 @@
 # AI Industry Insights
 
+> **Note**: This example is a **hand-curated reference** of what the pipeline should produce for this input. Your own run of `/to-skill` may differ in wording and emphasis. Use this as a quality benchmark, not as a verbatim output guarantee.
+
 **Input type**: Video (interview)
 **Skill type**: Knowledge
 **Source**: [Jensen Huang on All-In Podcast](https://www.youtube.com/watch?v=gwW8GKwHB3I) (503K views) — covers inference scaling, agents, physical AI, open source, and AI industry strategy

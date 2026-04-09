@@ -1,5 +1,7 @@
 # Optimal Study Protocols
 
+> **Note**: This example is a **hand-curated reference** of what the pipeline should produce for this input. Your own run of `/to-skill` may differ in wording and emphasis. Use this as a quality benchmark, not as a verbatim output guarantee.
+
 **Input type**: Audio (podcast episode)
 **Skill type**: Action
 **Source**: [Huberman Lab — Optimal Protocols for Studying & Learning](https://www.youtube.com/watch?v=ddq8JIMhz7c) (3.5M views, 94K likes)

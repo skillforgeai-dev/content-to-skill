@@ -1,5 +1,7 @@
 # Git Rebase Workflow
 
+> **Note**: This example is a **hand-curated reference** of what the pipeline should produce for this input. Your own run of `/to-skill` may differ in wording and emphasis. Use this as a quality benchmark, not as a verbatim output guarantee.
+
 **Input type**: Text (Markdown article)
 **Skill type**: Action
 **Source**: `input.md` — a ~750-word team blog post about git rebase best practices

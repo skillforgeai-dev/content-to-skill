@@ -1,0 +1,70 @@
+name: Validate Skill
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'SKILL.md'
+      - 'commands/**'
+      - 'scripts/**'
+      - 'examples/**'
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    name: Validate SKILL.md format
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install pyyaml
+
+      - name: Validate main SKILL.md
+        run: python .github/scripts/validate_skill.py SKILL.md
+
+      - name: Validate example skills
+        run: |
+          for skill_dir in examples/*/; do
+            if [ -f "${skill_dir}SKILL.md" ]; then
+              echo "Validating ${skill_dir}SKILL.md"
+              python .github/scripts/validate_skill.py "${skill_dir}SKILL.md"
+            fi
+          done
+
+      - name: Check commands exist
+        run: |
+          required_commands=(to-skill.md skill-ingest.md skill-classify.md skill-generate.md)
+          for cmd in "${required_commands[@]}"; do
+            if [ ! -f "commands/$cmd" ]; then
+              echo "ERROR: Missing required command: commands/$cmd"
+              exit 1
+            fi
+          done
+          echo "All required commands present"
+
+      - name: Check transcribe script
+        run: |
+          python -c "import ast; ast.parse(open('scripts/transcribe.py').read())"
+          echo "transcribe.py syntax OK"
+
+  count-skills:
+    name: Count example skills
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Report skill count
+        run: |
+          count=$(find examples -name "SKILL.md" | wc -l)
+          echo "## Skill Count: $count example skills" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          for skill_dir in examples/*/; do
+            name=$(basename "$skill_dir")
+            echo "- \`$name\`" >> $GITHUB_STEP_SUMMARY
+          done

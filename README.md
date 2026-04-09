@@ -24,9 +24,8 @@ An open-source alternative to manual skill creation. Drop in any file and get a 
 ## Try it in 30 seconds
 
 ```bash
-# 1. Install (pick one)
-npx skills add skillforgeai-dev/content-to-skill          # Skills CLI
-claude install-skill https://github.com/skillforgeai-dev/content-to-skill  # Claude native
+# 1. Install via the Skills CLI (works with Claude Code, Cursor, Codex, and 40+ agents)
+npx skills add skillforgeai-dev/content-to-skill
 
 # 2. Use — just talk to Claude
 "Turn this PDF into a skill"         # attach any file
@@ -34,6 +33,8 @@ claude install-skill https://github.com/skillforgeai-dev/content-to-skill  # Cla
 ```
 
 That's it. No API keys, no config, no dependencies. It runs natively inside Claude.
+
+> Prefer a manual install? See [Installation](#installation) below for `git clone` options.
 
 ---
 
@@ -243,47 +244,37 @@ Browse `examples/` for 5 real generated skills showcasing diverse input formats:
 
 ---
 
-## vs. Other Tools
+## What Makes It Different
 
-| Feature | content-to-skill | Skill Seekers (12k stars) | repo2skill |
-|---|---|---|---|
-| **How it runs** | Native inside Claude — zero setup | Standalone Python CLI (`pip install`) | Skill inside Claude/OpenCode |
-| **Knowledge/Action classification** | Auto-detect + override | No | No |
-| **Input formats** | 10+ (PDF, audio, video, XLSX...) | 17 source types | GitHub/GitLab/Gitee repos only |
-| **Output structure** | SKILL.md + commands/ scripts/ references/ | ZIP with organized references/ | Single SKILL.md |
-| **Language-aware** | Bilingual auto-detect (ZH/EN) | 11 UI languages, English-focused output | Chinese + English |
-| **Slash commands** | 8 modular pipeline commands | 30 CLI commands | Natural language only |
-| **MCP / Plugin** | Not yet | Yes (40 MCP tools, plugin) | No |
-| **Target user** | Claude users (non-dev + power users) | Developers, CI/CD pipelines | Developers |
-| **API key required** | No | Yes (for enhancement/upload) | No |
+Most tooling in this space falls into one of two camps: **standalone CLIs that scrape docs/repos** (great for batch ingestion, but you leave the chat) or **repo-to-skill converters** (great for GitHub code, but only for code). content-to-skill lives in a third spot:
 
-**Our sweet spot**: You already use Claude and want to turn **any content** — not just repos — into skills **without leaving the conversation**.
+- **Runs natively inside Claude** — no `pip install`, no API keys, no CLI context-switch. Drop a file into the chat and ask.
+- **Knowledge/Action auto-classification** — the only converter that picks a structural template instead of dumping content into a single shape.
+- **Broadest input surface** — PDF, DOCX, PPTX, XLSX, audio, video, URLs, images, social posts, and mixed batches, not just code repos.
+- **Multi-file output** — generates `commands/`, `scripts/`, `references/`, `hooks/`, and `agents/` when the content warrants it, not just a lone `SKILL.md`.
+- **Bilingual by default** — detects input language, writes the body in that language, and auto-generates a bilingual frontmatter description for non-English skills.
 
-**Skill Seekers** excels at scraping docs/repos at scale with a CLI. **repo2skill** is great for converting GitHub repos. **content-to-skill** handles the broadest range of content types with the least friction.
+**Sweet spot**: You already use Claude and want to turn **any content** — not just repos — into skills **without leaving the conversation**.
 
 ---
 
 ## Installation
 
-### Option 1: Skills CLI (works with Claude Code, Cursor, Codex, and 40+ agents)
+### Option 1: Skills CLI (recommended — works with Claude Code, Cursor, Codex, and 40+ agents)
 
 ```bash
 npx skills add skillforgeai-dev/content-to-skill
 ```
 
-### Option 2: Claude install-skill
+The `skills` CLI ([vercel-labs/skills](https://github.com/vercel-labs/skills)) symlinks the skill into the agent directory of whatever Claude-compatible tool you're using.
 
-```bash
-claude install-skill https://github.com/skillforgeai-dev/content-to-skill
-```
-
-### Option 3: Manual clone
+### Option 2: Manual clone — global (all projects)
 
 ```bash
 git clone https://github.com/skillforgeai-dev/content-to-skill.git ~/.claude/skills/content-to-skill
 ```
 
-### Option 4: Project-specific
+### Option 3: Manual clone — project-scoped
 
 ```bash
 git clone https://github.com/skillforgeai-dev/content-to-skill.git .claude/skills/content-to-skill
@@ -353,18 +344,6 @@ We'd love your help! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 - Improve classification heuristics for edge cases
 - Translate a command file to a new language
 - Report a skill quality issue with a test case
-
----
-
-## Star History
-
-<a href="https://star-history.com/#skillforgeai-dev/content-to-skill&Date">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=skillforgeai-dev/content-to-skill&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=skillforgeai-dev/content-to-skill&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=skillforgeai-dev/content-to-skill&type=Date" />
- </picture>
-</a>
 
 ---
 
